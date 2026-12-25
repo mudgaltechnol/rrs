@@ -1,6 +1,8 @@
-# The site is a single static page (index.html) with no package.json,
-# so there is nothing to build. These values override the build command
-# and publish directory left over in the Netlify UI from the old Vite app.
+# The site is static with no package.json, so the "build" only copies the site
+# files and folders into dist/ (skipping dotfiles and this config file).
+# Publishing the repo root (publish = ".") failed because the deploy still
+# looked for the "dist" directory configured in the Netlify UI, so keep this
+# value and the UI setting the same.
 [build]
-  command = "echo 'Static site: no build step'"
-  publish = "."
+  command = "mkdir -p dist && find . -mindepth 1 -maxdepth 1 ! -name '.*' ! -name dist ! -name netlify.toml -exec cp -r -t dist {} +"
+  publish = "dist"
