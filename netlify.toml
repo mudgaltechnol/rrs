@@ -1,0 +1,6 @@
+# The site is a single static page (index.html) with no package.json,
+# so there is nothing to build. These values override the build command
+# and publish directory left over in the Netlify UI from the old Vite app.
+[build]
+  command = "echo 'Static site: no build step'"
+  publish = "."
